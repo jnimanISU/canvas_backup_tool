@@ -217,9 +217,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Temporary extraction folders
+# Temporary extraction folders and to dos (merged feedback)
 temp/
 course_backup/
-
-#Test files
-*.imscc
+to do/

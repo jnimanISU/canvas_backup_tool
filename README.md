@@ -1,2 +1,10 @@
 # Canvas Backup Tool
-Extracts a Canvas course export file (.imscc), parses imsmanifest.xml, builds a directory tree of course content, and organizes files into their new corresponding “module” folders.
+This desktop app extracts Canvas course export packages (.imscc files) and automatically organizes course materials into logical module folders matching the original course outline. This tool can benefit instructors and instructional designers by backing up course content offline without clicking through each course file and Canvas page or assignment.
+
+## Installation
+No third party packages are required. This app requires Python's standard library only (tkinter, zipfile, pathlib, etc.)
+
+## Usage
+## Code Examples
+## Known issues
+## Acknowledgements

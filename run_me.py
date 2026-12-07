@@ -252,7 +252,7 @@ class CanvasBackupApp(Tk):
         #check 2: if user clicks an .imscc file, update imscc_path_var
         elif path.is_file() and path.suffix.lower() == ".imscc":
             self.imscc_path_var.set(str(path))
-            self.status_var.set("File select. Run backup.")
+            self.status_var.set("File selected. Run backup.")
 
         #Check 3: if user clicks any other file time, notify in status bar
         elif path.is_file():

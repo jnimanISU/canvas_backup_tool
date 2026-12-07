@@ -17,7 +17,7 @@ A 700x550 app will launch showing a "treeview" of the folder the script is locat
 <img width="659" height="550" alt="Interface of Canvas Backup Tool displays a file explorer" src="https://github.com/user-attachments/assets/914741ec-4d0f-4371-a420-598fd02c11a1" />
 
 ### 2. Select file and output folder
-Assuming you have downloaded the export package from your Canvas course into this same folder, select that .imscc file and destination folder. In my screenshot example, I've selected the test folder and the Canvas_Commons_Example.imscc, which is included for your first walkthrough.
+Assuming you have downloaded the export package from your Canvas course into this same folder, select that .imscc file and destination folder. In my screenshot example, I've selected the **test folder** and the **Canvas_Commons_Example.imscc**, which is included for your first walkthrough.
 
 <img width="667" height="550" alt="Screenshot of Canvas Backup Tool displays selected file and output folder with status message File select. Run backup. There is a Run backup button." src="https://github.com/user-attachments/assets/e9a86314-6229-4efe-820d-a3fab462d298" />
 
@@ -57,7 +57,7 @@ print(f"Summary log: {results['report_file']}")
 
 ## Known issues
 - When selecting long file paths, the dynamic grid column causes the status label to shift across the bottom row.
-- If the .imscc file is selected before an output folder is, the status prompt prematurely states `File selected. Run backup.`
+- If the .imscc file is selected before an output folder is, the status prompt prematurely states: **File selected. Run backup**
 - Quizzes and discussion boards cannot be saved as raw offline files so the tool logs these in the summary_log.txt under their corresponding module names.
 
 ## Acknowledgements

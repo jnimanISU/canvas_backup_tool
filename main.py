@@ -212,5 +212,3 @@ if __name__ == "__main__":
     print(f"Extracted {results['modules_count']} modules.")
     print(f"Copied {results['files_copied']} files.")
     print(f"Summary log: {results['report_file']}")   
-
-#TODO: with Tkinter, display status and success/error messages

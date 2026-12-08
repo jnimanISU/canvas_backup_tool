@@ -1,3 +1,5 @@
+"""Backend processing for the Canvas Backup Tool that extracts Canvas course export packages (.imscc files), parses imsmanifest.xml, copies course files into module folders and generates a summary log."""
+
 import zipfile
 import xml.etree.ElementTree as ET
 import os
@@ -22,6 +24,7 @@ def cleanup_temp_dir(temp_dir):
 ##Prep for parsing
 #Strip the XML's namespace prefix in {}s for clean matching
 def local_name(tag):
+    """Strips the xml namespace prefix for clean tag matching"""
     return tag.rsplit('}', 1)[-1]
 
 #Build resource dictionary for pass 1

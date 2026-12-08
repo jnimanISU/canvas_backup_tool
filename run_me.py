@@ -1,3 +1,4 @@
+"""Tkinter GUI for the Canvas Backup Tool which provides FileExplorerer treeview to select the .imscc file and output folder, run the backup process via main.py, and show results."""
 import os
 from pathlib import Path
 import subprocess
@@ -7,7 +8,7 @@ from tkinter import messagebox, ttk
 from main import run_backup_process
 
 class FileExplorer(ttk.Frame):
-    """Embedded from example treeview.py to add file explorer and replace buttons in the CanvasBackupApp class"""
+    """Initializes the fileExplorer frame, treeview columns, and root directory"""
     def __init__(self, parent, start_path=None, **kwargs):
         super().__init__(parent, **kwargs)
 
@@ -53,6 +54,7 @@ class FileExplorer(ttk.Frame):
         self._load_children(root_id, start_path)
 
     def _insert_path(self, parent, path):
+        """Insert a file or folder path into the treeview with type and formatted size"""
         if path.is_dir():
             file_type = "Folder"
             size = ""
@@ -80,7 +82,7 @@ class FileExplorer(ttk.Frame):
         return item_id
 
     def _load_children(self, item_id, folder):
-        # Remove any existing children, including the placeholder.
+        """Populates a folder with its sorted child directories and files"""
         self.tree.delete(*self.tree.get_children(item_id))
 
         try:
@@ -95,6 +97,7 @@ class FileExplorer(ttk.Frame):
             self._insert_path(item_id, path)
 
     def _open_folder(self, event=None):
+        """Loads child items when a folder is expanded"""
         item_id = self.tree.focus()
         path = self.paths.get(item_id)
 
@@ -102,8 +105,7 @@ class FileExplorer(ttk.Frame):
             self._load_children(item_id, path)
 
     def _double_click(self, event=None):
-        # Use the row under the cursor, not the focused row, so double-clicking
-        # a header or empty space doesn't open the previously selected file.
+        """Handles a double click event by finding the clicked row and opening it"""
         item_id = self.tree.identify_row(event.y) if event else self.tree.focus()
         path = self.paths.get(item_id)
 
@@ -112,7 +114,7 @@ class FileExplorer(ttk.Frame):
 
     @staticmethod
     def _open_file(path):
-        # Launch the file with the OS's default application for its type.
+        """Launches the file with the OS's default application for its type."""
         try:
             if sys.platform.startswith("win"):
                 os.startfile(path)
@@ -125,6 +127,7 @@ class FileExplorer(ttk.Frame):
 
     @staticmethod
     def _format_size(size):
+        """Convert a byte count into a human readable size string"""
         for unit in ("B", "KB", "MB", "GB", "TB"):
             if size < 1024:
                 return f"{size:.1f} {unit}"
@@ -146,6 +149,7 @@ class FileExplorer(ttk.Frame):
 class CanvasBackupApp(Tk):
     """Tkinter GUI app class"""
     def __init__(self):
+        """Initializes the main app window, state variables, and GUI widgets"""
         Tk.__init__(self)
         self.title("Canvas Backup Tool")
         self.geometry("700x550") #Bigger for treeview space
